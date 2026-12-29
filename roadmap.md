@@ -12,7 +12,8 @@
 - [x] Búsqueda por zonas directamente sobre el mapa: contornos provinciales y municipios al acercar, seleccionables en toda España.
 
 ## Puesta a punto legal y de seguridad (titular: PisoGo SL; NIF y domicilio pendientes de respuesta)
-- [ ] Base de datos: cerrar formularios abiertos, subida de fotos de incidencias y listado de carpetas
+- [x] Base de datos: cerrar formularios abiertos, subida de fotos de incidencias y listado de carpetas
+- [ ] Recibos de costes: carpeta privada, visibles solo para mantenimiento con enlaces temporales
 - [ ] Aviso de cookies con rechazo real, configuración y enlace permanente en el pie
 - [ ] Casilla de aceptación de privacidad en registros (PisoGo, empresa, Roomie Finder)
 - [ ] Borrado de cuenta por el propio usuario
