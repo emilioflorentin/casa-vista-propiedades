@@ -55,8 +55,8 @@ export const parseKeywords = (text: string): string[] => {
 
 export const isValidRadius = (value: string) => /^\d{1,3}$/.test(value.trim()) && Number(value) >= 1 && Number(value) <= 500;
 
-/** Sectores que aparecen en el buscador de profesionales (las inmobiliarias van aparte). */
-export const DIRECTORY_SECTORS = PROFESSIONAL_TYPES.filter((t) => t.value !== 'inmobiliario');
+/** Sectores del buscador de profesionales: los oficios y también las inmobiliarias. */
+export const DIRECTORY_SECTORS = PROFESSIONAL_TYPES;
 
 export type DirectoryProfessional = {
   business_name: string;

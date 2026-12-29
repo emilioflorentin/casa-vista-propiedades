@@ -144,10 +144,13 @@ const Professionals = () => {
                             <Badge variant="outline" className="mt-1">{getProfessionalTypeLabel(pro.trade)}</Badge>
                           </div>
                         </div>
-                        <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                          <MapPin className="h-4 w-4 shrink-0" />
-                          {pro.work_location} · se desplaza hasta {pro.travel_radius_km} km
-                        </p>
+                        {pro.work_location && (
+                          <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                            <MapPin className="h-4 w-4 shrink-0" />
+                            {pro.work_location}
+                            {pro.travel_radius_km ? ` · se desplaza hasta ${pro.travel_radius_km} km` : ''}
+                          </p>
+                        )}
                         <div className="flex flex-wrap gap-1.5">
                           {pro.keywords.map((k) => <Badge key={k} variant="secondary">{k}</Badge>)}
                         </div>

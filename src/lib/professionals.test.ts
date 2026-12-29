@@ -65,8 +65,10 @@ describe('profesionales', () => {
       expect(matchesProfessionalSearch(paco, 'cocinas', 'Jaén')).toBe(false);
     });
 
-    it('no lista a las inmobiliarias como oficio', () => {
-      expect(DIRECTORY_SECTORS.map((s) => s.value as string)).not.toContain('inmobiliario');
+    it('incluye a las inmobiliarias', () => {
+      expect(DIRECTORY_SECTORS.map((s) => s.value as string)).toContain('inmobiliario');
+      const agencia = { business_name: 'Inmobiliaria López', trade: 'inmobiliario', work_location: '', keywords: [] };
+      expect(matchesProfessionalSearch(agencia, 'inmobiliaria')).toBe(true);
     });
   });
 });
