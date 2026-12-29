@@ -7,3 +7,4 @@
 - Keep cost receipts in a private bucket and display them with short-lived signed URLs (`ReceiptLink`), because receipts are business documents only maintenance staff may open.
 - Tenant incident photos upload into a folder named with the SHA-256 of the access code, because the storage rule accepts anonymous uploads only for an active tenant code.
 - Professional logos are written only by the `professional-logo` edge function into `profile-avatars/logos/{user id}/` and recorded in `professional_logo_changes`, because the logo-change limit is enforced by a database trigger and must not be bypassable from the browser.
+- The public site (www.piso-go.com) is deployed by `.github/workflows/deploy.yml` on GitHub Pages with `npm install` and `npm run build`; after any dependency change, check that a clean `npm install` resolves without peer conflicts, because a failed install silently leaves the old version live.
