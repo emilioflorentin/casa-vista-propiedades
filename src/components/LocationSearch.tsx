@@ -152,7 +152,9 @@ const LocationSearch = ({ onLocationSelect, placeholder }: LocationSearchProps) 
 
     // Add new marker
     const marker = L.marker([lat, lng]).addTo(mapInstanceRef.current);
-    marker.bindPopup(address).openPopup();
+    const popupText = document.createElement('span');
+    popupText.textContent = address;
+    marker.bindPopup(popupText).openPopup();
     markerRef.current = marker;
 
     // Add radius circle

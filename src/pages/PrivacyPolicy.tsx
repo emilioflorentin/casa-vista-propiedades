@@ -1,146 +1,111 @@
-import React from "react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import { useLanguage } from "@/contexts/LanguageContext";
+import LegalLayout, { LegalSection } from '@/components/LegalLayout';
+import { Link } from 'react-router-dom';
+import { LEGAL, orPending } from '@/lib/legal';
 
-const PrivacyPolicy = () => {
-  const { t } = useLanguage();
+const PrivacyPolicy = () => (
+  <LegalLayout title="Política de privacidad">
+    <LegalSection title="1. Responsable del tratamiento">
+      <ul>
+        <li><strong>Responsable:</strong> {LEGAL.ownerName}</li>
+        <li><strong>NIF:</strong> {orPending(LEGAL.nif)}</li>
+        <li><strong>Domicilio:</strong> {orPending(LEGAL.address)}</li>
+        <li><strong>Contacto de privacidad:</strong> <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a></li>
+      </ul>
+      <p>
+        Tratamos tus datos conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018 de Protección
+        de Datos Personales y garantía de los derechos digitales (LOPDGDD).
+      </p>
+    </LegalSection>
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-muted to-muted">
-      <Header />
+    <LegalSection title="2. Qué datos tratamos y para qué">
+      <ul>
+        <li><strong>Cuenta de usuario:</strong> nombre, correo electrónico, teléfono, tipo de cuenta y, si los añades, foto, ubicación y descripción. Sirven para crear y gestionar tu cuenta.</li>
+        <li><strong>Anuncios:</strong> los datos del inmueble, las fotos y el teléfono y correo de contacto. Los datos de contacto del anunciante se muestran públicamente junto a su anuncio para que los interesados puedan contactarle.</li>
+        <li><strong>Roomie Finder:</strong> nombre, teléfono, edad, género, ocupación, hábitos de convivencia, presupuesto, zona y presentación. Sirven para mostrar tu ficha a anunciantes de habitaciones y, si hay coincidencia mutua, compartir el teléfono entre ambas partes.</li>
+        <li><strong>Solicitudes de empresa:</strong> empresa, persona de contacto, correo y teléfono, para valorar y activar la cuenta profesional.</li>
+        <li><strong>Gestión de alquileres e incidencias:</strong> el propietario introduce nombre, teléfono y correo de sus inquilinos. Los inquilinos pueden comunicar incidencias con texto y fotos, que ven el propietario y el servicio de mantenimiento.</li>
+        <li><strong>Formulario de contacto:</strong> los datos que nos envías, para responderte.</li>
+        <li><strong>Documentos generados:</strong> los datos que el personal introduce para preparar documentos de alquiler se usan para generar el documento.</li>
+      </ul>
+      <p>No tomamos decisiones automatizadas con efectos jurídicos ni elaboramos perfiles con fines publicitarios.</p>
+    </LegalSection>
 
-      {/* Hero Section */}
-      <div className="relative bg-gradient-to-br from-border via-border to-muted-foreground text-white py-20">
-        <div className="absolute inset-0 bg-black opacity-5"></div>
-        <div className="relative container mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-4">{t("privacy.title")}</h1>
-          <p className="text-xl text-primary-foreground">{t("privacy.subtitle")}</p>
-        </div>
-      </div>
+    <LegalSection title="3. Base legal">
+      <ul>
+        <li><strong>Ejecución de un contrato o medidas precontractuales:</strong> cuentas, anuncios, Roomie Finder, solicitudes de empresa y gestión de alquileres.</li>
+        <li><strong>Consentimiento:</strong> formulario de contacto, cookies de preferencias y medición de clics. Puedes retirarlo en cualquier momento.</li>
+        <li><strong>Interés legítimo:</strong> seguridad del sitio, prevención de abusos y estadísticas básicas de visitas que no te identifican.</li>
+        <li><strong>Obligaciones legales:</strong> cuando una norma nos exija conservar o comunicar datos.</li>
+      </ul>
+      <p>
+        Si eres propietario e introduces datos de tus inquilinos, tú eres responsable de haberles informado.
+        Nosotros tratamos esos datos por tu encargo para prestarte el servicio.
+      </p>
+    </LegalSection>
 
-      {/* Content */}
-      <div className="container mx-auto px-4 py-12">
-        <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8">
-          <div className="prose prose-stone max-w-none">
-            <p className="text-foreground mb-6">{t("privacy.intro_p1")}</p>
+    <LegalSection title="4. Cuánto tiempo los conservamos">
+      <ul>
+        <li><strong>Cuenta y anuncios:</strong> mientras mantengas la cuenta. Puedes eliminarla tú mismo desde «Mi Cuenta»; al hacerlo se borran tu perfil, tus anuncios y sus fotos.</li>
+        <li><strong>Incidencias:</strong> las resueltas o rechazadas se borran automáticamente a los 10 días. El historial de servicios se borra cada 1 de enero.</li>
+        <li><strong>Solicitudes de empresa y mensajes de contacto:</strong> el tiempo necesario para atenderlos y, después, durante los plazos de prescripción legales.</li>
+        <li><strong>Ficha de Roomie Finder sin cuenta:</strong> hasta que pidas su borrado.</li>
+      </ul>
+    </LegalSection>
 
-            <p className="text-foreground mb-6">{t("privacy.intro_p2")}</p>
+    <LegalSection title="5. Quién recibe tus datos">
+      <p>No vendemos tus datos. Los reciben únicamente:</p>
+      <ul>
+        <li><strong>Otros usuarios,</strong> en la medida que exige el servicio: los visitantes ven los datos de contacto del anuncio; en Roomie Finder el teléfono solo se comparte cuando hay coincidencia mutua; el propietario y mantenimiento ven las incidencias.</li>
+        <li><strong>Proveedores que nos prestan servicio:</strong> Supabase (base de datos, cuentas de usuario y almacenamiento de archivos), Lovable (alojamiento y analítica de visitas), FormSubmit (envío por correo de los formularios de contacto y de solicitud de empresa), OpenStreetMap (mapas y búsqueda de direcciones) y Google Fonts (tipografías).</li>
+        <li><strong>Autoridades,</strong> cuando la ley lo exija.</li>
+      </ul>
+      <p>
+        Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. Puedes consultar
+        las garantías que aplica cada uno en su propia política de privacidad o pedirnos más información.
+      </p>
+    </LegalSection>
 
-            <p className="text-foreground mb-8">
-              {t("privacy.intro_p3")}
-              <a href="mailto:info@nazarihomes.com" className="text-blue-600 hover:underline ml-1">
-                info@nazarihomes.com
-              </a>
-            </p>
+    <LegalSection title="6. Analítica y cookies">
+      <p>
+        Contamos estadísticas básicas de visita de todos los visitantes, sea cual sea tu elección en el aviso de
+        cookies: páginas visitadas, tiempo en la página, velocidad de carga y errores. Esto no usa cookies y no
+        te identifica. Registramos los clics solo después de que aceptes; si tu navegador envía la señal Global
+        Privacy Control, nunca los registramos.
+      </p>
+      <p>
+        La analítica de Lovable no usa cookies, no guarda nada en tu dispositivo, no conserva direcciones IP y
+        no identifica a los visitantes. Lovable recoge estos datos para nosotros.{' '}
+        <a href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer">La política de privacidad de Lovable</a>{' '}
+        explica cómo los trata. El detalle completo está en la{' '}
+        <Link to="/politica-cookies">Política de cookies</Link>.
+      </p>
+    </LegalSection>
 
-            <h2 className="text-2xl font-bold text-foreground mb-4">{t("privacy.who_we_are")}</h2>
-            <p className="text-foreground mb-4">
-              {t("privacy.who_we_are_p1")}
-              <a href="https://nazarihomes.com/" className="text-blue-600 hover:underline ml-1">
-                https://nazarihomes.com/
-              </a>{" "}
-              {t("privacy.who_we_are_p1_cont")}
-            </p>
+    <LegalSection title="7. Tus derechos">
+      <p>
+        Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y
+        portabilidad, y retirar tu consentimiento, escribiendo a{' '}
+        <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> e indicando qué derecho quieres ejercer. Te
+        responderemos en el plazo máximo de un mes.
+      </p>
+      <p>
+        Si consideras que no hemos atendido correctamente tu solicitud, puedes presentar una reclamación ante la
+        Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">www.aepd.es</a>).
+      </p>
+    </LegalSection>
 
-            <p className="text-foreground mb-8">{t("privacy.who_we_are_p2")}</p>
+    <LegalSection title="8. Menores de edad">
+      <p>Este sitio está dirigido a personas mayores de 18 años. No recogemos conscientemente datos de menores.</p>
+    </LegalSection>
 
-            <p className="text-foreground mb-8">{t("privacy.who_we_are_p3")}</p>
-
-            <h2 className="text-2xl font-bold text-foreground mb-4">{t("privacy.limitations")}</h2>
-            <p className="text-foreground mb-8">{t("privacy.limitations_p1")}</p>
-
-            <h2 className="text-2xl font-bold text-foreground mb-4">{t("privacy.data_purpose")}</h2>
-            <p className="text-foreground mb-4">{t("privacy.data_purpose_p1")}</p>
-            <p className="text-foreground mb-8 font-semibold">{t("privacy.data_purpose_p2")}</p>
-
-            <h2 className="text-2xl font-bold text-foreground mb-4">{t("privacy.what_data")}</h2>
-            <p className="text-foreground mb-4">{t("privacy.what_data_p1")}</p>
-            <p className="text-foreground mb-8">{t("privacy.what_data_p2")}</p>
-
-            <p className="text-foreground mb-8">{t("privacy.what_data_p3")}</p>
-
-            <h2 className="text-2xl font-bold text-foreground mb-4">Uso de Cookies</h2>
-            <p className="text-foreground mb-4">
-              Utilizamos cookies para mejorar su experiencia en nuestro sitio web y proporcionar funcionalidades
-              personalizadas:
-            </p>
-            <ul className="list-disc pl-6 space-y-2 mb-6 text-foreground">
-              <li>
-                <strong>Cookies esenciales:</strong> Necesarias para el funcionamiento básico del sitio web
-              </li>
-              <li>
-                <strong>Cookies de preferencias:</strong> Para recordar sus configuraciones, idioma y propiedades
-                favoritas
-              </li>
-              <li>
-                <strong>Cookies analíticas:</strong> Para entender cómo usa nuestro sitio (solo si las acepta)
-              </li>
-            </ul>
-            <p className="text-foreground mb-4">
-              Para la funcionalidad de favoritos, utilizamos un identificador único que se almacena en una cookie. Este
-              identificador no contiene información personal y se utiliza únicamente para asociar sus propiedades
-              favoritas con su navegador.
-            </p>
-            <p className="text-foreground mb-8">
-              Puede gestionar sus preferencias de cookies a través del banner que aparece en su primera visita al sitio.
-              Si rechaza las cookies, algunas funcionalidades como recordar sus favoritos no estarán disponibles.
-            </p>
-
-            <h2 className="text-2xl font-bold text-foreground mb-4">{t("privacy.why_use_data")}</h2>
-            <p className="text-foreground mb-4">{t("privacy.why_use_data_p1")}</p>
-            <p className="text-foreground mb-8">{t("privacy.why_use_data_p2")}</p>
-
-            <h2 className="text-2xl font-bold text-foreground mb-4">{t("privacy.data_retention")}</h2>
-            <p className="text-foreground mb-4">
-              {t("privacy.data_retention_p1")}
-              <a href="mailto:info@nazarihomes.com" className="text-blue-600 hover:underline">
-                info@nazarihomes.com
-              </a>
-              {t("privacy.data_retention_p1_cont")}
-            </p>
-
-            <p className="text-foreground mb-4">{t("privacy.data_retention_p2")}</p>
-            <p className="text-foreground mb-8">{t("privacy.data_retention_p3")}</p>
-
-            <h2 className="text-2xl font-bold text-foreground mb-4">{t("privacy.data_sharing")}</h2>
-            <p className="text-foreground mb-4">{t("privacy.data_sharing_p1")}</p>
-            <p className="text-foreground mb-4">{t("privacy.data_sharing_p2")}</p>
-            <p className="text-foreground mb-8">
-              {t("privacy.data_sharing_p3")}
-              <a href="mailto:info@nazarihomes.com" className="text-blue-600 hover:underline">
-                info@nazarihomes.com
-              </a>
-              .
-            </p>
-
-            <h2 className="text-2xl font-bold text-foreground mb-4">{t("privacy.your_rights")}</h2>
-            <p className="text-foreground mb-4">
-              {t("privacy.your_rights_p1")}
-              <a href="mailto:info@nazarihomes.com" className="text-blue-600 hover:underline">
-                info@nazarihomes.com
-              </a>
-              .
-            </p>
-
-            <ul className="list-disc pl-6 mb-8 text-foreground space-y-2">
-              <li>{t("privacy.your_rights_li1")}</li>
-              <li>{t("privacy.your_rights_li2")}</li>
-              <li>{t("privacy.your_rights_li3")}</li>
-              <li>{t("privacy.your_rights_li4")}</li>
-            </ul>
-
-            <h2 className="text-2xl font-bold text-foreground mb-4">{t("privacy.policy_changes")}</h2>
-            <p className="text-foreground mb-4">{t("privacy.policy_changes_p1")}</p>
-            <p className="text-foreground mb-4">{t("privacy.policy_changes_p2")}</p>
-            <p className="text-foreground mb-8">{t("privacy.policy_changes_p3")}</p>
-          </div>
-        </div>
-      </div>
-
-      <Footer />
-    </div>
-  );
-};
+    <LegalSection title="9. Seguridad y cambios">
+      <p>
+        Aplicamos medidas técnicas y organizativas para proteger tus datos, como el control de acceso por
+        usuario y el cifrado de las comunicaciones. Si cambiamos esta política, publicaremos aquí la nueva
+        versión con su fecha de actualización.
+      </p>
+    </LegalSection>
+  </LegalLayout>
+);
 
 export default PrivacyPolicy;

@@ -14,7 +14,16 @@ const RoomieFooter = () => (
         <Link to="/roomie-finder/publicar" className="text-primary hover:underline">Publicar habitación</Link>
         <Link to="/roomie-finder/mi-perfil" className="text-primary hover:underline">Mi perfil roomie</Link>
         <Link to="/roomie-finder/matches" className="text-primary hover:underline">Matches</Link>
+        <Link to="/aviso-legal" className="text-muted-foreground hover:underline">Aviso legal</Link>
         <Link to="/privacy-policy" className="text-muted-foreground hover:underline">Política de privacidad</Link>
+        <Link to="/politica-cookies" className="text-muted-foreground hover:underline">Política de cookies</Link>
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new Event('open-cookie-settings'))}
+          className="text-left text-muted-foreground hover:underline"
+        >
+          Configuración de cookies
+        </button>
         <Link to="/" className="text-muted-foreground hover:underline">Volver a PisoGo</Link>
       </div>
     </div>

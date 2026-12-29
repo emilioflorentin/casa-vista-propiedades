@@ -80,8 +80,16 @@ export const FavoritesProvider = ({ children }: { children: ReactNode }) => {
       }
     };
 
+    const handleCookiesRejected = () => {
+      setCookiesAccepted(false);
+      setFavorites([]);
+    };
     window.addEventListener('cookies-accepted', handleCookiesAccepted);
-    return () => window.removeEventListener('cookies-accepted', handleCookiesAccepted);
+    window.addEventListener('cookies-rejected', handleCookiesRejected);
+    return () => {
+      window.removeEventListener('cookies-accepted', handleCookiesAccepted);
+      window.removeEventListener('cookies-rejected', handleCookiesRejected);
+    };
   }, []);
 
   const toggleFavorite = (propertyId: PropertyId, meta?: FavoriteMeta) => {
@@ -92,7 +100,7 @@ export const FavoritesProvider = ({ children }: { children: ReactNode }) => {
       console.log('FAVORITES: Cookies not accepted, showing toast');
       toast({
         title: "Cookies requeridas",
-        description: "Para usar favoritos necesitas aceptar las cookies. Revisa el banner en la parte inferior.",
+        description: "Para usar favoritos activa las cookies de preferencias en «Configuración de cookies», al pie de la página.",
         variant: "destructive"
       });
       return;

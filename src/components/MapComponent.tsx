@@ -102,7 +102,13 @@ const MapComponent: React.FC<MapComponentProps> = ({ location, title }) => {
           // Add a marker
           L.marker(coordinates)
             .addTo(mapInstanceRef.current)
-            .bindPopup(`<strong>${title}</strong><br/>${location}`)
+            .bindPopup(() => {
+              const box = document.createElement('div');
+              const strong = document.createElement('strong');
+              strong.textContent = title;
+              box.append(strong, document.createElement('br'), document.createTextNode(location));
+              return box;
+            })
             .openPopup();
 
           setIsLoading(false);

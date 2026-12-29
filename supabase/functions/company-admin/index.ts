@@ -37,7 +37,10 @@ Deno.serve(async (req) => {
       const { data: company } = await admin.from("companies").select("*").eq("id", body.companyId).single();
       if (!company) return json({ error: "Empresa no encontrada" }, 404);
 
-      const redirectTo = typeof body.redirectTo === "string" ? body.redirectTo : undefined;
+      const allowedHosts = /^https:\/\/((www\.)?(piso-go\.com|nazarihomes\.com)|[a-z0-9-]+\.lovable\.app|[a-z0-9-]+\.lovableproject\.com)\/crear-contrasena$/;
+      const redirectTo = typeof body.redirectTo === "string" && allowedHosts.test(body.redirectTo)
+        ? body.redirectTo
+        : "https://www.piso-go.com/crear-contrasena";
       let ownerId: string | null = null;
       const { data: invited, error: invErr } = await admin.auth.admin.inviteUserByEmail(company.email, {
         redirectTo,

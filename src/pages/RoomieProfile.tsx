@@ -10,11 +10,13 @@ import { Switch } from '@/components/ui/switch';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
+import PrivacyConsent from '@/components/PrivacyConsent';
 import { fetchSeeker, saveSeeker, getSeekerToken } from '@/utils/roomieSeeker';
 
 const RoomieProfile = () => {
   const navigate = useNavigate();
   const [saving, setSaving] = useState(false);
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [hasProfile, setHasProfile] = useState(false);
   const [f, setF] = useState({
     full_name: '', age: '', gender: 'other', occupation: 'works', schedule: 'mixed',
@@ -43,6 +45,7 @@ const RoomieProfile = () => {
 
   const save = async () => {
     if (!f.full_name.trim() || !f.phone.trim()) { toast.error('Nombre y teléfono son obligatorios'); return; }
+    if (!hasProfile && !privacyAccepted) { toast.error('Debes aceptar la política de privacidad'); return; }
     setSaving(true);
     try {
       await saveSeeker({
@@ -111,6 +114,9 @@ const RoomieProfile = () => {
             <div className="space-y-1.5"><Label htmlFor="ph">Teléfono *</Label>
               <Input id="ph" maxLength={30} value={f.phone} onChange={(e) => set('phone', e.target.value)} placeholder="600 000 000" />
               <p className="text-xs text-muted-foreground">Solo se comparte cuando hay match mutuo.</p></div>
+            {!hasProfile && (
+              <PrivacyConsent id="roomie-profile-privacy" checked={privacyAccepted} onChange={setPrivacyAccepted} />
+            )}
             <Button className="w-full bg-primary hover:bg-primary/90" onClick={save} disabled={saving}>
               {saving ? 'Guardando...' : hasProfile ? 'Guardar cambios' : 'Guardar y empezar a buscar'}
             </Button>

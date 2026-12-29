@@ -150,8 +150,11 @@ const TenantIncidents = () => {
     try {
       // Upload images
       const imageUrls: string[] = [];
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(accessCode.trim().toLowerCase()));
+      const folder = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
       for (const file of imageFiles) {
-        const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}-${file.name}`;
+        const ext = (file.name.split('.').pop() || 'jpg').replace(/[^a-zA-Z0-9]/g, '').slice(0, 5) || 'jpg';
+        const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
         const { data: uploadData, error: uploadError } = await supabase.storage
           .from("incident-images")
           .upload(fileName, file);

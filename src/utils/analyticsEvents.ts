@@ -1,5 +1,6 @@
 import { supabase } from '@/integrations/supabase/client';
 import { getUserId } from '@/utils/userIdentification';
+import { readChoice } from '@/lib/consent';
 
 export type EntityType = 'property' | 'roomie_listing';
 export type ListingEventType = 'view' | 'impression' | 'favorite_add' | 'favorite_remove';
@@ -34,7 +35,7 @@ export const trackListingEvent = (
 
   let visitorHash: string | null = null;
   try {
-    visitorHash = getUserId();
+    visitorHash = readChoice('analytics') === 'granted' ? getUserId() : null;
   } catch {
     visitorHash = null;
   }

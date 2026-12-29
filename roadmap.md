@@ -13,10 +13,14 @@
 
 ## Puesta a punto legal y de seguridad (titular: PisoGo SL; NIF y domicilio pendientes de respuesta)
 - [x] Base de datos: cerrar formularios abiertos, subida de fotos de incidencias y listado de carpetas
-- [ ] Recibos de costes: carpeta privada, visibles solo para mantenimiento con enlaces temporales
-- [ ] Aviso de cookies con rechazo real, configuración y enlace permanente en el pie
-- [ ] Casilla de aceptación de privacidad en registros (PisoGo, empresa, Roomie Finder)
-- [ ] Borrado de cuenta por el propio usuario
-- [ ] Páginas legales: aviso legal, política de privacidad y política de cookies
-- [ ] Actualizar componentes con fallos conocidos
-- [ ] Quitar valoraciones y teléfono inventados de los datos para buscadores
+- [x] Recibos de costes: carpeta privada, visibles solo para mantenimiento con enlaces temporales
+- [x] Aviso de cookies con rechazo real, configuración y enlace permanente en el pie
+- [x] Casilla de aceptación de privacidad en registros (PisoGo, empresa, Roomie Finder)
+- [x] Borrado de cuenta por el propio usuario
+- [x] Páginas legales creadas; falta NIF, domicilio y datos registrales del titular (espera respuesta del usuario)
+- [x] Componentes actualizados salvo el editor de planos (fabric 7 cambia el posicionamiento; necesita prueba con cuenta real)
+- [x] Quitar valoraciones y teléfono inventados de los datos para buscadores
+- [ ] Decisión del usuario: ocultar o no el email del anunciante en los anuncios (perfiles de anunciantes siguen legibles públicamente)
+- [ ] Fotos de incidencias: siguen visibles por enlace; hacerlas privadas requiere un acceso firmado para el inquilino sin cuenta
+- [ ] Avisos menores de la revisión a fondo: asesores desactivados conservan acceso a datos de empresa; servicios de pago no limitados en base de datos
+- [ ] Ajustes que solo el usuario puede hacer en Supabase: protección de contraseñas filtradas, actualización de Postgres, caducidad de códigos

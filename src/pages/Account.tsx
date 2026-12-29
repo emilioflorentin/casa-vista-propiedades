@@ -16,6 +16,7 @@ import Footer from '../components/Footer';
 import { PropertyForm } from '../components/PropertyForm';
 import { getPropertyTypeLabel } from '@/utils/propertyTypes';
 import DocumentGenerator from '../components/DocumentGenerator';
+import DeleteAccountCard from '@/components/DeleteAccountCard';
 import { 
   User, 
   MapPin, 
@@ -904,6 +905,8 @@ const Account = () => {
                   </Button>
                 </CardContent>
               </Card>
+
+              <DeleteAccountCard />
             </TabsContent>
 
             <TabsContent value="properties" className="space-y-6">

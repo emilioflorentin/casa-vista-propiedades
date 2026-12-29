@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from 'sonner';
 import { useAuth } from '@/contexts/AuthContext';
 import { saveSeeker } from '@/utils/roomieSeeker';
+import PrivacyConsent from '@/components/PrivacyConsent';
 
 const passwordOk = (p: string) =>
   p.length >= 8 && /[a-z]/.test(p) && /[A-Z]/.test(p) && /[0-9]/.test(p) && /[^A-Za-z0-9]/.test(p);
@@ -23,6 +24,7 @@ const RoomieRegister = () => {
   const { signUp, signIn, user } = useAuth();
   const [mode, setMode] = useState<'login' | 'register'>(params.get('mode') === 'register' ? 'register' : 'login');
   const [saving, setSaving] = useState(false);
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
 
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
@@ -51,6 +53,7 @@ const RoomieRegister = () => {
       toast.error('La contraseña debe tener mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo');
       return;
     }
+    if (!privacyAccepted) { toast.error('Debes aceptar la política de privacidad'); return; }
     setSaving(true);
     try {
       const { error } = await signUp(f.email.trim(), f.password, f.full_name.trim(), 'particular', undefined, 'roomie');
@@ -204,6 +207,7 @@ const RoomieRegister = () => {
                   <Label htmlFor="rbio">Sobre mí</Label>
                   <Textarea id="rbio" rows={3} maxLength={1000} value={f.bio} onChange={(e) => set('bio', e.target.value)} />
                 </div>
+                <PrivacyConsent id="roomie-register-privacy" checked={privacyAccepted} onChange={setPrivacyAccepted} />
                 <Button className="w-full bg-roomie-green text-white hover:bg-roomie-ink" onClick={register} disabled={saving}>
                   {saving ? 'Creando cuenta...' : 'Crear mi cuenta de Roomie Finder'}
                 </Button>

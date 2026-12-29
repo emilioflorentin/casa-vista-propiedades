@@ -120,6 +120,18 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-primary-foreground/20 mt-6 pt-5 text-center md:mt-12 md:pt-8">
+          <nav className="mb-3 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+            <Link to="/aviso-legal" className="text-primary-foreground/80 hover:text-white">Aviso legal</Link>
+            <Link to="/privacy-policy" className="text-primary-foreground/80 hover:text-white">Política de privacidad</Link>
+            <Link to="/politica-cookies" className="text-primary-foreground/80 hover:text-white">Política de cookies</Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('open-cookie-settings'))}
+              className="text-primary-foreground/80 hover:text-white"
+            >
+              Configuración de cookies
+            </button>
+          </nav>
           <p className="text-primary-foreground/80">
             {t('footer.copyright')}
           </p>

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
+import ReceiptLink from '@/components/ReceiptLink';
 import * as XLSX from 'xlsx';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -2041,26 +2042,9 @@ const ServiceBoard = () => {
                   {costReceipts.length > 0 && (
                     <div className="grid grid-cols-3 gap-2">
                       {costReceipts.map((url, idx) => {
-                        const isPdf = url.toLowerCase().includes('.pdf');
-                        const isDoc = url.toLowerCase().includes('.doc');
                         return (
                           <div key={idx} className="relative group">
-                            {isPdf || isDoc ? (
-                              <a 
-                                href={url} 
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                download
-                                className="flex items-center justify-center h-20 bg-muted rounded-lg border text-xs text-muted-foreground hover:bg-muted"
-                              >
-                                <FileText className="h-6 w-6 mr-1" />
-                                {isPdf ? 'PDF' : 'DOC'}
-                              </a>
-                            ) : (
-                              <a href={url} target="_blank" rel="noopener noreferrer">
-                                <img src={url} alt={`Justificante ${idx + 1}`} className="h-20 w-full object-cover rounded-lg border" />
-                              </a>
-                            )}
+                            <ReceiptLink url={url} index={idx} />
                             <button
                               onClick={(e) => { e.stopPropagation(); removeReceipt(selectedIncident.id, url); }}
                               className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full h-5 w-5 flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity"
@@ -2285,26 +2269,9 @@ const ServiceBoard = () => {
                   {costReceipts.length > 0 && (
                     <div className="grid grid-cols-3 gap-2">
                       {costReceipts.map((url, idx) => {
-                        const isPdf = url.toLowerCase().includes('.pdf');
-                        const isDoc = url.toLowerCase().includes('.doc');
                         return (
                           <div key={idx} className="relative group">
-                            {isPdf || isDoc ? (
-                              <a 
-                                href={url} 
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                download
-                                className="flex items-center justify-center h-20 bg-muted rounded-lg border text-xs text-muted-foreground hover:bg-muted"
-                              >
-                                <FileText className="h-6 w-6 mr-1" />
-                                {isPdf ? 'PDF' : 'DOC'}
-                              </a>
-                            ) : (
-                              <a href={url} target="_blank" rel="noopener noreferrer">
-                                <img src={url} alt={`Justificante ${idx + 1}`} className="h-20 w-full object-cover rounded-lg border" />
-                              </a>
-                            )}
+                            <ReceiptLink url={url} index={idx} />
                             <button
                               onClick={(e) => { e.stopPropagation(); removeReceipt(selectedInternalTask.id, url, true); }}
                               className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full h-5 w-5 flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity"

@@ -12,6 +12,7 @@ import Footer from '@/components/Footer';
 import RoomieHeader from '@/components/roomie/RoomieHeader';
 import RoomieFooter from '@/components/roomie/RoomieFooter';
 import { supabase } from '@/integrations/supabase/client';
+import PrivacyConsent from '@/components/PrivacyConsent';
 
 
 const Auth = () => {
@@ -28,6 +29,7 @@ const Auth = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
   
   const { signIn, signUp, signInWithGoogle, user } = useAuth();
   const { t } = useLanguage();
@@ -57,6 +59,10 @@ const Auth = () => {
   const isCompanyRequest = !isLogin && userType === 'empresa';
 
   const validateForm = () => {
+    if (!isLogin && !privacyAccepted) {
+      setError('Debes aceptar la política de privacidad para continuar.');
+      return false;
+    }
     if (isCompanyRequest) {
       if (!fullName.trim() || !companyName.trim() || !email.trim() || !phone.trim()) {
         setError('Por favor, completa todos los campos requeridos.');
@@ -466,6 +472,10 @@ const Auth = () => {
                       {t('account.forgotPassword')}
                     </button>
                   </div>
+                )}
+
+                {!isLogin && (
+                  <PrivacyConsent id="auth-privacy" checked={privacyAccepted} onChange={setPrivacyAccepted} />
                 )}
 
                 <Button

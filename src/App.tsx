@@ -32,6 +32,8 @@ import RoomieProfile from "./pages/RoomieProfile";
 import RoomieRegister from "./pages/RoomieRegister";
 import RoomieMatches from "./pages/RoomieMatches";
 import CookieBanner from "./components/CookieBanner";
+import LegalNotice from "./pages/LegalNotice";
+import CookiePolicy from "./pages/CookiePolicy";
 import ScrollToTop from "./components/ScrollToTop";
 import NativeBootstrap from "./native/NativeBootstrap";
 
@@ -74,6 +76,8 @@ const App = () => (
               <Route path="/roomie-finder/matches" element={<RoomieMatches />} />
               <Route path="/roomie-finder/:id" element={<RoomieListingDetail />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/aviso-legal" element={<LegalNotice />} />
+              <Route path="/politica-cookies" element={<CookiePolicy />} />
               <Route path="/r/:code" element={<ShortRedirect />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

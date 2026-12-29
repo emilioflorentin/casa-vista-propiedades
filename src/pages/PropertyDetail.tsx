@@ -114,9 +114,7 @@ const PropertyDetail = () => {
                 agency: profile.company_name || 'Propietario particular',
                 whatsapp: contactPhone || '+34600000000'
               };
-              console.log('Found property owner profile:', profile);
             } else {
-              console.log('No profile found for user_id:', dbProperty.user_id);
             }
           } catch (profileError) {
             console.error('Error fetching property owner profile:', profileError);
@@ -168,7 +166,6 @@ const PropertyDetail = () => {
 
           // Try to find the owner of this local property using the userId
           if (localProperty.userId) {
-            console.log('🔍 DEBUG - Searching for profile with userId:', localProperty.userId);
             try {
               // Get the property owner's profile directly using the userId
               const { data: profileData, error } = await supabase
@@ -185,15 +182,8 @@ const PropertyDetail = () => {
                 avatar_url: string;
               } | null;
 
-              console.log('🔍 DEBUG - Profile query result:', { profile, error, hasProfile: !!profile });
 
               if (!error && profile) {
-                console.log('🔍 DEBUG - Profile found:', {
-                  id: profile.id,
-                  full_name: profile.full_name,
-                  company_name: profile.company_name,
-                  email: profile.email
-                });
 
                 // Update email if missing
                 if (!profile.email) {
@@ -220,9 +210,7 @@ const PropertyDetail = () => {
                   agency: profile.company_name || 'Propietario particular',
                   whatsapp: profile.phone || '+34600000000'
                 };
-                console.log('🔍 DEBUG - Agent info set from profile:', agentInfo);
               } else {
-                console.log('🔍 DEBUG - No profile found or error occurred');
               }
             } catch (error) {
               console.error('🔍 DEBUG - Error fetching local property owner profile:', error);
@@ -239,7 +227,6 @@ const PropertyDetail = () => {
                 .maybeSingle();
 
               if (!error && dbProperty) {
-                console.log('🔍 DEBUG - Found property in database, fetching owner profile');
                 const { data: profileData, error: profileError } = await supabase
                   .rpc('get_complete_profile_info', { profile_user_id: dbProperty.user_id })
                   .maybeSingle();
@@ -255,7 +242,6 @@ const PropertyDetail = () => {
                 } | null;
 
                 if (!profileError && profile) {
-                  console.log('🔍 DEBUG - Found real property owner:', profile.full_name);
                   
                   // Update local property with the real userId for future
                   await updateLocalProperty(localProperty.id, { userId: dbProperty.user_id });
