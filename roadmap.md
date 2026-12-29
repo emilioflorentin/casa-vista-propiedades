@@ -30,3 +30,4 @@
 - [x] Tipo de profesional (inmobiliario, carpintero, electricista, fontanero, albañil, pladurista) con CIF/NIF, zona, radio y palabras clave
 - [x] Oficios: cuenta directa y sin poder publicar viviendas ni habitaciones (bloqueado también en la base de datos)
 - [x] Ampliar a sectores principales de la vivienda (climatización, pintura, cerrajería…); cada profesional detalla lo que hace con palabras clave
+- [x] Buscador «Encuentra tu profesional» (/profesionales): filtro por sector, necesidad y zona; tarjetas con logo y contacto

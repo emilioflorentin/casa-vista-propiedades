@@ -54,3 +54,43 @@ export const parseKeywords = (text: string): string[] => {
 };
 
 export const isValidRadius = (value: string) => /^\d{1,3}$/.test(value.trim()) && Number(value) >= 1 && Number(value) <= 500;
+
+/** Sectores que aparecen en el buscador de profesionales (las inmobiliarias van aparte). */
+export const DIRECTORY_SECTORS = PROFESSIONAL_TYPES.filter((t) => t.value !== 'inmobiliario');
+
+export type DirectoryProfessional = {
+  business_name: string;
+  trade: string;
+  work_location: string;
+  keywords: string[];
+};
+
+const normalizeText = (text: string) =>
+  text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+const STOPWORDS = new Set([
+  'que', 'haga', 'hagan', 'hace', 'hacen', 'para', 'con', 'una', 'uno', 'unos', 'unas', 'los', 'las', 'del',
+  'por', 'necesito', 'busco', 'quiero', 'alguien', 'sepa', 'pueda',
+]);
+
+const searchTerms = (query: string) =>
+  normalizeText(query)
+    .split(/[^a-z0-9ñ]+/)
+    .filter((w) => w.length >= 3 && !STOPWORDS.has(w))
+    .map((w) => {
+      const stem = w.replace(/(es|as|os|a|o|e|s)$/, '');
+      return stem.length >= 4 ? stem : w;
+    });
+
+/**
+ * "carpintero que haga cocinas" encuentra a quien tenga "Montaje de cocinas" en carpintería:
+ * todas las palabras con significado deben aparecer en el nombre, el sector o las palabras clave.
+ */
+export const matchesProfessionalSearch = (pro: DirectoryProfessional, query: string, zone = '') => {
+  const haystack = normalizeText(
+    [pro.business_name, pro.trade, getProfessionalTypeLabel(pro.trade), ...pro.keywords].join(' '),
+  );
+  if (!searchTerms(query).every((term) => haystack.includes(term))) return false;
+  const zoneText = normalizeText(zone.trim());
+  return !zoneText || normalizeText(pro.work_location).includes(zoneText);
+};

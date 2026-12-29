@@ -80,7 +80,8 @@ const ProfessionalCard = () => {
           </div>
         </div>
         <p className="text-xs text-muted-foreground">
-          Las cuentas de oficios no pueden publicar viviendas ni habitaciones.
+          Apareces en el buscador de profesionales de PisoGo con tu logo (la foto de tu perfil), tu teléfono y tu
+          correo. Las cuentas de oficios no pueden publicar viviendas ni habitaciones.
         </p>
         <Button onClick={() => save.mutate()} disabled={save.isPending}>
           {save.isPending ? 'Guardando…' : 'Guardar datos profesionales'}

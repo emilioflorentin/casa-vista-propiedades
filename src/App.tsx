@@ -12,6 +12,7 @@ import PropertyDetail from "./pages/PropertyDetail";
 import Favorites from "./pages/Favorites";
 import Contact from "./pages/Contact";
 import Services from "./pages/Services";
+import Professionals from "./pages/Professionals";
 import About from "./pages/About";
 import Account from "./pages/Account";
 import Auth from "./pages/Auth";
@@ -58,6 +59,7 @@ const App = () => (
               <Route path="/favorites" element={<Favorites />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/services" element={<Services />} />
+              <Route path="/profesionales" element={<Professionals />} />
               <Route path="/about" element={<About />} />
               <Route path="/account" element={<Account />} />
               <Route path="/auth" element={<Auth />} />

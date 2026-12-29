@@ -317,7 +317,7 @@ const Index = () => {
                 title: "Tu profesional adecuado",
                 desc: "Encuentra al experto que necesita tu vivienda: reformas, limpieza, reparaciones y mucho más.",
                 cta: "Buscar profesional",
-                to: "/services",
+                to: "/profesionales",
               },
             ].map(({ img, alt, title, desc, cta, to, openSearch }, i) => {
               const cardInner = (

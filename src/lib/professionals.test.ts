@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PROFESSIONAL_TYPES, canPublishListings, isValidRadius, isValidTaxId, parseKeywords } from './professionals';
+import { DIRECTORY_SECTORS, PROFESSIONAL_TYPES, canPublishListings, matchesProfessionalSearch, isValidRadius, isValidTaxId, parseKeywords } from './professionals';
 
 describe('profesionales', () => {
   it('solo el inmobiliario puede publicar viviendas', () => {
@@ -38,5 +38,35 @@ describe('profesionales', () => {
     expect(isValidRadius('0')).toBe(false);
     expect(isValidRadius('501')).toBe(false);
     expect(isValidRadius('abc')).toBe(false);
+  });
+
+  describe('buscador de profesionales', () => {
+    const paco = {
+      business_name: 'Carpintería Paco',
+      trade: 'carpintero',
+      work_location: 'Granada',
+      keywords: ['Montaje de cocinas', 'armarios empotrados', 'parqué'],
+    };
+
+    it('encuentra a un carpintero que haga cocinas', () => {
+      expect(matchesProfessionalSearch(paco, 'carpintero que haga cocinas')).toBe(true);
+      expect(matchesProfessionalSearch(paco, 'cocina')).toBe(true);
+      expect(matchesProfessionalSearch(paco, 'PARQUE')).toBe(true);
+      expect(matchesProfessionalSearch(paco, '')).toBe(true);
+    });
+
+    it('descarta a quien no ofrece lo que se busca', () => {
+      expect(matchesProfessionalSearch(paco, 'aire acondicionado')).toBe(false);
+      expect(matchesProfessionalSearch(paco, 'fontanero cocinas')).toBe(false);
+    });
+
+    it('filtra por zona', () => {
+      expect(matchesProfessionalSearch(paco, 'cocinas', 'granada')).toBe(true);
+      expect(matchesProfessionalSearch(paco, 'cocinas', 'Jaén')).toBe(false);
+    });
+
+    it('no lista a las inmobiliarias como oficio', () => {
+      expect(DIRECTORY_SECTORS.map((s) => s.value as string)).not.toContain('inmobiliario');
+    });
   });
 });

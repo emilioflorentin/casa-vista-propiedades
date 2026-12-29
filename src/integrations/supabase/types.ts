@@ -1369,6 +1369,20 @@ export type Database = {
       }
       is_tenant_upload_folder: { Args: { p_folder: string }; Returns: boolean }
       is_valid_trade: { Args: { p_trade: string }; Returns: boolean }
+      list_professionals: {
+        Args: { p_trade?: string }
+        Returns: {
+          business_name: string
+          email: string
+          keywords: string[]
+          logo_url: string
+          phone: string
+          trade: string
+          travel_radius_km: number
+          user_id: string
+          work_location: string
+        }[]
+      }
       owner_manages_user: {
         Args: { _owner: string; _target: string }
         Returns: boolean
