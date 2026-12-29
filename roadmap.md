@@ -31,3 +31,4 @@
 - [x] Oficios: cuenta directa y sin poder publicar viviendas ni habitaciones (bloqueado también en la base de datos)
 - [x] Ampliar a sectores principales de la vivienda (climatización, pintura, cerrajería…); cada profesional detalla lo que hace con palabras clave
 - [x] Buscador «Encuentra tu profesional» (/profesionales): filtro por sector, necesidad y zona; tarjetas con logo y contacto
+- [ ] Logo de profesionales: subir y cambiar desde la cuenta, visible en el buscador, máximo 2 cambios cada 6 meses
