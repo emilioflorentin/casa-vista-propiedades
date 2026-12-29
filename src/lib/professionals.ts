@@ -94,3 +94,29 @@ export const matchesProfessionalSearch = (pro: DirectoryProfessional, query: str
   const zoneText = normalizeText(zone.trim());
   return !zoneText || normalizeText(pro.work_location).includes(zoneText);
 };
+
+export const LOGO_CHANGES_PER_PERIOD = 2;
+export const LOGO_PERIOD_MONTHS = 6;
+
+const addMonths = (date: Date, months: number) => {
+  const d = new Date(date);
+  d.setMonth(d.getMonth() + months);
+  return d;
+};
+
+/**
+ * El logo no se puede cambiar más de 2 veces en 6 meses. La primera subida no cuenta como cambio.
+ * La base de datos aplica la misma regla; esto solo sirve para avisar al profesional.
+ */
+export const logoChangeStatus = (uploadDates: (string | Date)[], now = new Date()) => {
+  const dates = uploadDates.map((d) => new Date(d)).sort((a, b) => a.getTime() - b.getTime());
+  const since = addMonths(now, -LOGO_PERIOD_MONTHS);
+  const recentChanges = dates.slice(1).filter((d) => d > since);
+  const changesLeft = Math.max(0, LOGO_CHANGES_PER_PERIOD - recentChanges.length);
+  return {
+    hasLogo: dates.length > 0,
+    changesLeft,
+    canUpload: dates.length === 0 || changesLeft > 0,
+    nextAllowedAt: changesLeft === 0 ? addMonths(recentChanges[0], LOGO_PERIOD_MONTHS) : null,
+  };
+};

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { logoChangeStatus } from './professionals';
 import { DIRECTORY_SECTORS, PROFESSIONAL_TYPES, canPublishListings, matchesProfessionalSearch, isValidRadius, isValidTaxId, parseKeywords } from './professionals';
 
 describe('profesionales', () => {
@@ -69,6 +70,28 @@ describe('profesionales', () => {
       expect(DIRECTORY_SECTORS.map((s) => s.value as string)).toContain('inmobiliario');
       const agencia = { business_name: 'Inmobiliaria López', trade: 'inmobiliario', work_location: '', keywords: [] };
       expect(matchesProfessionalSearch(agencia, 'inmobiliaria')).toBe(true);
+    });
+  });
+
+  describe('cambios de logo', () => {
+    const now = new Date('2026-12-29T12:00:00Z');
+
+    it('la primera subida es libre', () => {
+      expect(logoChangeStatus([], now)).toMatchObject({ hasLogo: false, canUpload: true, changesLeft: 2 });
+      expect(logoChangeStatus(['2026-12-01T10:00:00Z'], now)).toMatchObject({ hasLogo: true, canUpload: true, changesLeft: 2 });
+    });
+
+    it('permite 2 cambios en 6 meses y bloquea el tercero', () => {
+      const one = logoChangeStatus(['2026-10-01T10:00:00Z', '2026-11-01T10:00:00Z'], now);
+      expect(one).toMatchObject({ canUpload: true, changesLeft: 1 });
+      const two = logoChangeStatus(['2026-10-01T10:00:00Z', '2026-11-01T10:00:00Z', '2026-12-01T10:00:00Z'], now);
+      expect(two).toMatchObject({ canUpload: false, changesLeft: 0 });
+      expect(two.nextAllowedAt?.toISOString().slice(0, 10)).toBe('2027-05-01');
+    });
+
+    it('vuelve a permitir el cambio cuando pasan 6 meses', () => {
+      const status = logoChangeStatus(['2025-01-01T10:00:00Z', '2026-03-01T10:00:00Z', '2026-12-01T10:00:00Z'], now);
+      expect(status).toMatchObject({ canUpload: true, changesLeft: 1 });
     });
   });
 });

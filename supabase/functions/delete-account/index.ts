@@ -77,6 +77,7 @@ Deno.serve(async (req) => {
     await removeFolder(admin, "property-images", user.id);
     await removeFolder(admin, "property-images", `roomie/${user.id}`);
     await removeFolder(admin, "profile-avatars", user.id);
+    await removeFolder(admin, "profile-avatars", `logos/${user.id}`);
 
     // Removes the account; profile, listings, tenant codes and incidents cascade.
     const { error: delErr } = await admin.auth.admin.deleteUser(user.id);

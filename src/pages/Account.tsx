@@ -36,6 +36,7 @@ import { geocodeSpanishAddress } from '@/utils/geocoding';
 import { useSuperAdmin } from '@/hooks/useSuperAdmin';
 import { useProfessionalProfile } from '@/hooks/useProfessionalProfile';
 import ProfessionalCard from '@/components/ProfessionalCard';
+import ProfessionalLogoCard from '@/components/ProfessionalLogoCard';
 import { useCompanyMembership } from '@/hooks/useCompanyMembership';
 
 // Property type for Supabase data
@@ -912,6 +913,8 @@ const Account = () => {
                   </Button>
                 </CardContent>
               </Card>
+
+              {(isTrade || (companyMembership?.role === 'owner' && companyMembership.is_active)) && <ProfessionalLogoCard />}
 
               <ProfessionalCard />
 
