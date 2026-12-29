@@ -1314,6 +1314,7 @@ export type Database = {
         Args: { _owner: string; _target: string }
         Returns: boolean
       }
+      resolve_short_link: { Args: { p_code: string }; Returns: string }
       roomie_seeker_get: {
         Args: { p_token: string }
         Returns: {

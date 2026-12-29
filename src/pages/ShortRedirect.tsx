@@ -12,25 +12,14 @@ const ShortRedirect = () => {
         setError('Código no válido');
         return;
       }
-      const { data, error: dbError } = await supabase
-        .from('short_links')
-        .select('target_url, click_count')
-        .eq('code', code.toUpperCase())
-        .maybeSingle();
+      const { data, error: dbError } = await supabase.rpc('resolve_short_link', { p_code: code });
 
       if (dbError || !data) {
         setError('Enlace no encontrado');
         return;
       }
 
-      // Increment click counter (fire-and-forget)
-      supabase
-        .from('short_links')
-        .update({ click_count: (data.click_count || 0) + 1 })
-        .eq('code', code.toUpperCase())
-        .then(() => {});
-
-      window.location.replace(data.target_url);
+      window.location.replace(data);
     };
     resolve();
   }, [code]);
