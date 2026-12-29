@@ -58,7 +58,7 @@ const ProfessionalCard = () => {
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-3 text-sm">
-          <div><p className="text-muted-foreground">Oficio</p><p className="font-medium text-foreground">{getProfessionalTypeLabel(pro.trade)}</p></div>
+          <div><p className="text-muted-foreground">Sector</p><p className="font-medium text-foreground">{getProfessionalTypeLabel(pro.trade)}</p></div>
           <div><p className="text-muted-foreground">Empresa</p><p className="font-medium text-foreground">{pro.business_name || '—'}</p></div>
           <div><p className="text-muted-foreground">CIF/NIF</p><p className="font-medium text-foreground">{pro.tax_id}</p></div>
         </div>

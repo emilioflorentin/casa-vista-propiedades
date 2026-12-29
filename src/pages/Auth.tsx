@@ -15,7 +15,8 @@ import { supabase } from '@/integrations/supabase/client';
 import PrivacyConsent from '@/components/PrivacyConsent';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { PROFESSIONAL_TYPES, ProfessionalType, canPublishListings, isValidRadius, isValidTaxId, normalizeTaxId, parseKeywords } from '@/lib/professionals';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { PROFESSIONAL_TYPES, ProfessionalType, canPublishListings, getProfessionalExamples, getProfessionalTypeLabel, isValidRadius, isValidTaxId, normalizeTaxId, parseKeywords } from '@/lib/professionals';
 
 
 const Auth = () => {
@@ -361,25 +362,21 @@ const Auth = () => {
                     {userType === 'empresa' && (
                       <div className="space-y-2">
                         <label className="text-sm font-medium text-foreground">
-                          Tipo de profesional
+                          Sector profesional
                         </label>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                          {PROFESSIONAL_TYPES.map((type) => (
-                            <button
-                              key={type.value}
-                              type="button"
-                              aria-pressed={professionalType === type.value}
-                              className={`p-2.5 rounded-lg border-2 text-sm font-medium transition-all ${
-                                professionalType === type.value
-                                  ? 'border-primary bg-muted text-foreground'
-                                  : 'border-border hover:border-border'
-                              }`}
-                              onClick={() => setProfessionalType(type.value)}
-                            >
-                              {type.label}
-                            </button>
-                          ))}
-                        </div>
+                        <Select value={professionalType} onValueChange={(v) => setProfessionalType(v as ProfessionalType)}>
+                          <SelectTrigger id="professionalType" aria-label="Sector profesional" className="h-12 border-border text-foreground">
+                            <SelectValue>{getProfessionalTypeLabel(professionalType)}</SelectValue>
+                          </SelectTrigger>
+                          <SelectContent className="max-h-72">
+                            {PROFESSIONAL_TYPES.map((type) => (
+                              <SelectItem key={type.value} value={type.value}>{type.label}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <p className="text-xs text-muted-foreground">
+                          Elige tu sector principal; más abajo podrás detallar lo que haces.
+                        </p>
                       </div>
                     )}
 
@@ -393,7 +390,7 @@ const Auth = () => {
                           type="text"
                           value={companyName}
                           onChange={(e) => setCompanyName(e.target.value)}
-                          placeholder={professionalType === 'inmobiliario' ? 'Ej. Inmobiliaria López S.L.' : 'Ej. Carpintería Paco'}
+                          placeholder={professionalType === 'inmobiliario' ? 'Ej. Inmobiliaria López S.L.' : 'Nombre comercial de tu empresa'}
                           required={userType === 'empresa'}
                           className="h-12 border-border"
                         />
@@ -467,16 +464,14 @@ const Auth = () => {
                         </div>
                         <div className="space-y-2">
                           <label htmlFor="keywords" className="text-sm font-medium text-foreground">
-                            Palabras clave que te describen
+                            Qué servicios ofreces (palabras clave)
                           </label>
                           <Textarea
                             id="keywords"
                             rows={3}
                             value={keywordsText}
                             onChange={(e) => setKeywordsText(e.target.value)}
-                            placeholder={professionalType === 'inmobiliario'
-                              ? 'Ej. Venta de pisos, alquiler, gestión integral'
-                              : 'Ej. Montaje de cocinas, armarios empotrados, parqué'}
+                            placeholder={`Ej. ${getProfessionalExamples(professionalType)}`}
                             className="border-border"
                           />
                           <p className="text-xs text-muted-foreground">Sepáralas con comas.</p>

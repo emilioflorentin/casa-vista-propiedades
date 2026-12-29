@@ -1368,6 +1368,7 @@ export type Database = {
         Returns: boolean
       }
       is_tenant_upload_folder: { Args: { p_folder: string }; Returns: boolean }
+      is_valid_trade: { Args: { p_trade: string }; Returns: boolean }
       owner_manages_user: {
         Args: { _owner: string; _target: string }
         Returns: boolean

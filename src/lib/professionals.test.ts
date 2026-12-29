@@ -9,10 +9,13 @@ describe('profesionales', () => {
     }
   });
 
-  it('ofrece los seis tipos de profesional', () => {
-    expect(PROFESSIONAL_TYPES.map((t) => t.label)).toEqual([
-      'Inmobiliario', 'Carpintero', 'Electricista', 'Fontanero', 'Albañil', 'Pladurista',
-    ]);
+  it('ofrece sectores principales, con el inmobiliario primero', () => {
+    const labels = PROFESSIONAL_TYPES.map((t) => t.label);
+    expect(labels[0]).toBe('Inmobiliario');
+    for (const l of ['Carpintería', 'Electricidad', 'Fontanería y gas', 'Albañilería y reformas', 'Pladur y escayola', 'Climatización']) {
+      expect(labels).toContain(l);
+    }
+    expect(new Set(PROFESSIONAL_TYPES.map((t) => t.value)).size).toBe(PROFESSIONAL_TYPES.length);
   });
 
   it('exige un CIF/NIF con formato español', () => {
