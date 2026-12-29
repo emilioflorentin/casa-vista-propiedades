@@ -192,10 +192,14 @@ export type Database = {
           created_at: string
           email: string
           id: string
+          keywords: string[]
           phone: string
           reviewed_at: string | null
           reviewed_by: string | null
           status: string
+          tax_id: string
+          travel_radius_km: number | null
+          work_location: string
         }
         ComputedFields: never
         Insert: {
@@ -206,10 +210,14 @@ export type Database = {
           created_at?: string
           email: string
           id?: string
+          keywords?: string[]
           phone: string
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: string
+          tax_id?: string
+          travel_radius_km?: number | null
+          work_location?: string
         }
         Update: {
           admin_notes?: string
@@ -219,10 +227,14 @@ export type Database = {
           created_at?: string
           email?: string
           id?: string
+          keywords?: string[]
           phone?: string
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: string
+          tax_id?: string
+          travel_radius_km?: number | null
+          work_location?: string
         }
         Relationships: [
           {
@@ -527,6 +539,51 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      professional_profiles: {
+        Row: {
+          business_name: string
+          created_at: string
+          keywords: string[]
+          tax_id: string
+          trade: string
+          travel_radius_km: number
+          updated_at: string
+          user_id: string
+          work_location: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_name?: string
+          created_at?: string
+          keywords?: string[]
+          tax_id: string
+          trade: string
+          travel_radius_km?: number
+          updated_at?: string
+          user_id: string
+          work_location: string
+        }
+        Update: {
+          business_name?: string
+          created_at?: string
+          keywords?: string[]
+          tax_id?: string
+          trade?: string
+          travel_radius_km?: number
+          updated_at?: string
+          user_id?: string
+          work_location?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "professional_profiles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {

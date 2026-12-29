@@ -91,6 +91,10 @@ type RequestRow = {
   status: string;
   created_at: string;
   company_id: string | null;
+  tax_id?: string;
+  work_location?: string;
+  travel_radius_km?: number | null;
+  keywords?: string[];
 };
 
 const SERVICE_LABELS: Record<string, string> = {
@@ -408,6 +412,14 @@ const SuperAdmin = () => {
                   <div>
                     <p className="font-semibold text-foreground">{req.company_name}</p>
                     <p className="text-sm text-muted-foreground">{req.contact_name} · {req.email} · {req.phone}</p>
+                    {req.tax_id && (
+                      <p className="text-sm text-muted-foreground">
+                        CIF/NIF {req.tax_id} · {req.work_location}{req.travel_radius_km ? ` · ${req.travel_radius_km} km` : ''}
+                      </p>
+                    )}
+                    {req.keywords && req.keywords.length > 0 && (
+                      <p className="text-xs text-muted-foreground">{req.keywords.join(', ')}</p>
+                    )}
                     <p className="text-xs text-muted-foreground mt-1">{new Date(req.created_at).toLocaleDateString('es-ES')}</p>
                   </div>
                   <div className="flex gap-2">

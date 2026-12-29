@@ -7,7 +7,7 @@ interface AuthContextProps {
   user: User | null;
   session: Session | null;
   loading: boolean;
-  signUp: (email: string, password: string, fullName?: string, userType?: string, companyName?: string, platform?: string) => Promise<{ error?: string }>;
+  signUp: (email: string, password: string, fullName?: string, userType?: string, companyName?: string, platform?: string, extra?: Record<string, unknown>) => Promise<{ error?: string }>;
   signIn: (email: string, password: string) => Promise<{ error?: string }>;
   signOut: () => Promise<void>;
   signInWithGoogle: () => Promise<{ error?: string }>;
@@ -53,7 +53,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     return () => subscription.unsubscribe();
   }, []);
 
-  const signUp = async (email: string, password: string, fullName?: string, userType?: string, companyName?: string, platform?: string) => {
+  const signUp = async (email: string, password: string, fullName?: string, userType?: string, companyName?: string, platform?: string, extra?: Record<string, unknown>) => {
     try {
       setLoading(true);
       const redirectUrl = `${window.location.origin}/`;
@@ -62,7 +62,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         full_name: fullName,
         user_type: userType,
         company_name: companyName,
-        platform: platform || 'nazari'
+        platform: platform || 'nazari',
+        ...extra
       };
       
       const { error, data } = await supabase.auth.signUp({

@@ -24,3 +24,8 @@
 - [ ] Fotos de incidencias: siguen visibles por enlace; hacerlas privadas requiere un acceso firmado para el inquilino sin cuenta
 - [ ] Avisos menores de la revisión a fondo: asesores desactivados conservan acceso a datos de empresa; servicios de pago no limitados en base de datos
 - [ ] Ajustes que solo el usuario puede hacer en Supabase: protección de contraseñas filtradas, actualización de Postgres, caducidad de códigos
+
+## Registro de profesionales por oficio
+- [x] «PisoGo» en lugar de «Nazarí Homes» en el registro
+- [x] Tipo de profesional (inmobiliario, carpintero, electricista, fontanero, albañil, pladurista) con CIF/NIF, zona, radio y palabras clave
+- [x] Oficios: cuenta directa y sin poder publicar viviendas ni habitaciones (bloqueado también en la base de datos)

@@ -13,6 +13,9 @@ import RoomieHeader from '@/components/roomie/RoomieHeader';
 import RoomieFooter from '@/components/roomie/RoomieFooter';
 import { supabase } from '@/integrations/supabase/client';
 import PrivacyConsent from '@/components/PrivacyConsent';
+import { Textarea } from '@/components/ui/textarea';
+import { Badge } from '@/components/ui/badge';
+import { PROFESSIONAL_TYPES, ProfessionalType, canPublishListings, isValidRadius, isValidTaxId, normalizeTaxId, parseKeywords } from '@/lib/professionals';
 
 
 const Auth = () => {
@@ -24,6 +27,11 @@ const Auth = () => {
   const [userType, setUserType] = useState('particular');
   const [companyName, setCompanyName] = useState('');
   const [phone, setPhone] = useState('');
+  const [professionalType, setProfessionalType] = useState<ProfessionalType>('inmobiliario');
+  const [taxId, setTaxId] = useState('');
+  const [workLocation, setWorkLocation] = useState('');
+  const [travelRadius, setTravelRadius] = useState('10');
+  const [keywordsText, setKeywordsText] = useState('');
   const [platform, setPlatform] = useState('nazari');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -56,12 +64,37 @@ const Auth = () => {
     }
   }, [user, navigate, roomieMode]);
 
-  const isCompanyRequest = !isLogin && userType === 'empresa';
+  const isProfessional = !isLogin && userType === 'empresa';
+  // Inmobiliarias: solicitud que aprueba PisoGo. Oficios: cuenta directa, sin publicar viviendas.
+  const isCompanyRequest = isProfessional && canPublishListings(professionalType);
+  const isTrade = isProfessional && !canPublishListings(professionalType);
 
   const validateForm = () => {
     if (!isLogin && !privacyAccepted) {
       setError('Debes aceptar la política de privacidad para continuar.');
       return false;
+    }
+    if (isProfessional) {
+      if (!fullName.trim() || !companyName.trim() || !phone.trim() || !taxId.trim() || !workLocation.trim()) {
+        setError('Por favor, completa todos los campos requeridos.');
+        return false;
+      }
+      if (!isValidTaxId(taxId)) {
+        setError('Introduce un CIF/NIF válido (por ejemplo B12345678).');
+        return false;
+      }
+      if (!isValidRadius(travelRadius)) {
+        setError('El radio de desplazamiento debe estar entre 1 y 500 km.');
+        return false;
+      }
+      if (parseKeywords(keywordsText).length === 0) {
+        setError('Añade al menos una palabra clave que describa tu trabajo.');
+        return false;
+      }
+      if (!/^[+0-9][0-9\s-]{5,19}$/.test(phone.trim())) {
+        setError('Introduce un número de teléfono válido.');
+        return false;
+      }
     }
     if (isCompanyRequest) {
       if (!fullName.trim() || !companyName.trim() || !email.trim() || !phone.trim()) {
@@ -156,6 +189,10 @@ const Auth = () => {
             contactName: fullName,
             email,
             phone,
+            taxId: normalizeTaxId(taxId),
+            workLocation: workLocation.trim(),
+            travelRadiusKm: Number(travelRadius),
+            keywords: parseKeywords(keywordsText),
           },
         });
 
@@ -171,7 +208,16 @@ const Auth = () => {
 
 
       } else {
-        const { error } = await signUp(email, password, fullName, userType, companyName, platform);
+        const { error } = isTrade
+          ? await signUp(email, password, fullName, 'profesional', companyName.trim(), 'nazari', {
+              professional_type: professionalType,
+              phone: phone.trim(),
+              tax_id: normalizeTaxId(taxId),
+              work_location: workLocation.trim(),
+              travel_radius_km: Number(travelRadius),
+              keywords: parseKeywords(keywordsText),
+            })
+          : await signUp(email, password, fullName, userType, companyName, platform);
         
         if (error) {
           setError(error);
@@ -212,6 +258,11 @@ const Auth = () => {
     setUserType('particular');
     setCompanyName('');
     setPhone('');
+    setProfessionalType('inmobiliario');
+    setTaxId('');
+    setWorkLocation('');
+    setTravelRadius('10');
+    setKeywordsText('');
     setPlatform(roomieMode ? 'roomie' : 'nazari');
     setError('');
     setShowPassword(false);
@@ -302,10 +353,35 @@ const Auth = () => {
                           onClick={() => { setUserType('empresa'); setPlatform('nazari'); }}
                         >
                           <div className="text-sm font-medium">Profesional</div>
-                          <div className="text-xs text-muted-foreground mt-1">Inmobiliaria</div>
+                          <div className="text-xs text-muted-foreground mt-1">Empresa u oficio</div>
                         </button>
                       </div>
                     </div>
+
+                    {userType === 'empresa' && (
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium text-foreground">
+                          Tipo de profesional
+                        </label>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                          {PROFESSIONAL_TYPES.map((type) => (
+                            <button
+                              key={type.value}
+                              type="button"
+                              aria-pressed={professionalType === type.value}
+                              className={`p-2.5 rounded-lg border-2 text-sm font-medium transition-all ${
+                                professionalType === type.value
+                                  ? 'border-primary bg-muted text-foreground'
+                                  : 'border-border hover:border-border'
+                              }`}
+                              onClick={() => setProfessionalType(type.value)}
+                            >
+                              {type.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
 
                     {userType === 'empresa' && (
                       <div className="space-y-2">
@@ -317,7 +393,7 @@ const Auth = () => {
                           type="text"
                           value={companyName}
                           onChange={(e) => setCompanyName(e.target.value)}
-                          placeholder="Ej. Inmobiliaria López S.L."
+                          placeholder={professionalType === 'inmobiliario' ? 'Ej. Inmobiliaria López S.L.' : 'Ej. Carpintería Paco'}
                           required={userType === 'empresa'}
                           className="h-12 border-border"
                         />
@@ -340,13 +416,87 @@ const Auth = () => {
                         />
                       </div>
                     )}
+                    {userType === 'empresa' && (
+                      <>
+                        <div className="space-y-2">
+                          <label htmlFor="taxId" className="text-sm font-medium text-foreground">
+                            CIF/NIF de la empresa
+                          </label>
+                          <Input
+                            id="taxId"
+                            type="text"
+                            value={taxId}
+                            onChange={(e) => setTaxId(e.target.value)}
+                            placeholder="Ej. B12345678"
+                            maxLength={12}
+                            required
+                            className="h-12 border-border"
+                          />
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <div className="space-y-2">
+                            <label htmlFor="workLocation" className="text-sm font-medium text-foreground">
+                              Dónde trabajas
+                            </label>
+                            <Input
+                              id="workLocation"
+                              type="text"
+                              value={workLocation}
+                              onChange={(e) => setWorkLocation(e.target.value)}
+                              placeholder="Ej. Granada"
+                              maxLength={150}
+                              required
+                              className="h-12 border-border"
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <label htmlFor="travelRadius" className="text-sm font-medium text-foreground">
+                              Radio de desplazamiento (km)
+                            </label>
+                            <Input
+                              id="travelRadius"
+                              type="number"
+                              min={1}
+                              max={500}
+                              value={travelRadius}
+                              onChange={(e) => setTravelRadius(e.target.value)}
+                              required
+                              className="h-12 border-border"
+                            />
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <label htmlFor="keywords" className="text-sm font-medium text-foreground">
+                            Palabras clave que te describen
+                          </label>
+                          <Textarea
+                            id="keywords"
+                            rows={3}
+                            value={keywordsText}
+                            onChange={(e) => setKeywordsText(e.target.value)}
+                            placeholder={professionalType === 'inmobiliario'
+                              ? 'Ej. Venta de pisos, alquiler, gestión integral'
+                              : 'Ej. Montaje de cocinas, armarios empotrados, parqué'}
+                            className="border-border"
+                          />
+                          <p className="text-xs text-muted-foreground">Sepáralas con comas.</p>
+                          {parseKeywords(keywordsText).length > 0 && (
+                            <div className="flex flex-wrap gap-1.5">
+                              {parseKeywords(keywordsText).map((k) => (
+                                <Badge key={k} variant="secondary">{k}</Badge>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </>
+                    )}
                     {userType === 'empresa' ? (
                       <div className="rounded-lg border border-border bg-muted/50 p-3 space-y-1">
                         <div className="text-sm font-medium text-foreground">Cuenta profesional en PisoGo</div>
                         <p className="text-xs text-muted-foreground">
-                          Las cuentas de empresa tiene una tarificación especial. Déjanos tu número de teléfono y
-                          correo electrónico y te contactaremos para validar los datos y activar tu cuenta.
-
+                          {professionalType === 'inmobiliario'
+                            ? 'Las cuentas de empresa tiene una tarificación especial. Déjanos tu número de teléfono y correo electrónico y te contactaremos para validar los datos y activar tu cuenta.'
+                            : 'Tu cuenta te da a conocer como profesional. Las cuentas de oficios no pueden publicar viviendas ni habitaciones.'}
                         </p>
                       </div>
                     ) : (
@@ -364,7 +514,7 @@ const Auth = () => {
                           }`}
                           onClick={() => setPlatform('nazari')}
                         >
-                          <div className="text-sm font-medium">Nazarí Homes</div>
+                          <div className="text-sm font-medium">PisoGo</div>
                           <div className="text-xs text-muted-foreground mt-1">Comprar o alquilar vivienda</div>
                         </button>
                         <button

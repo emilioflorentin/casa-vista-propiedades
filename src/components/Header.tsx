@@ -16,6 +16,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import BrandLogo from "@/components/BrandLogo";
 import { useSuperAdmin } from "@/hooks/useSuperAdmin";
 import { useCompanyMembership } from "@/hooks/useCompanyMembership";
+import { useProfessionalProfile } from "@/hooks/useProfessionalProfile";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -24,6 +25,8 @@ const Header = () => {
   const { user, signOut } = useAuth();
   const { isSuperAdmin } = useSuperAdmin();
   const { isCompanyOwner } = useCompanyMembership();
+  const { data: tradeProfile } = useProfessionalProfile();
+  const isTrade = !!tradeProfile;
 
   return (
     <header className="bg-header sticky top-0 z-50 border-b border-accent/40">
@@ -122,12 +125,14 @@ const Header = () => {
                 </Button>
               </Link>
             )}
+            {!isTrade && (
             <Link to="/account" aria-label="Publicar vivienda">
               <Button size="sm" className="bg-accent font-semibold text-accent-foreground hover:bg-accent/90">
                 <Plus className="h-4 w-4 mr-1" />
                 Publicar
               </Button>
             </Link>
+            )}
             <Link to="/contact">
                <Button size="sm" variant="secondary">
                 <Phone className="h-4 w-4" />
@@ -188,9 +193,11 @@ const Header = () => {
 
           {/* Mobile Actions */}
           <div className="md:hidden flex items-center gap-1">
+            {!isTrade && (
             <Link to="/account" aria-label="Publicar vivienda" className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-md shadow-black/20">
               <Plus className="h-5 w-5" />
             </Link>
+            )}
             <button
               className="p-2"
               onClick={() => setIsMenuOpen(!isMenuOpen)}

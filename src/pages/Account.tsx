@@ -34,6 +34,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { geocodeSpanishAddress } from '@/utils/geocoding';
 import { useSuperAdmin } from '@/hooks/useSuperAdmin';
+import { useProfessionalProfile } from '@/hooks/useProfessionalProfile';
+import ProfessionalCard from '@/components/ProfessionalCard';
 import { useCompanyMembership } from '@/hooks/useCompanyMembership';
 
 // Property type for Supabase data
@@ -68,6 +70,9 @@ const Account = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const { isSuperAdmin, loading: superAdminLoading } = useSuperAdmin();
+  // Los profesionales de oficios no publican viviendas: solo ven su perfil.
+  const { data: tradeProfile } = useProfessionalProfile();
+  const isTrade = !!tradeProfile;
   const { membership: companyMembership, usage: companyUsage, refresh: refreshCompany } = useCompanyMembership();
 
   // Redirect privileged accounts to their dedicated panels
@@ -757,17 +762,19 @@ const Account = () => {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-foreground mb-2">Mi Cuenta</h1>
-            <p className="text-muted-foreground">Gestiona tu perfil y propiedades</p>
+            <p className="text-muted-foreground">{isTrade ? 'Gestiona tu perfil profesional' : 'Gestiona tu perfil y propiedades'}</p>
           </div>
 
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
               <TabsList className="flex w-max min-w-full gap-1 sm:w-full">
                 <TabsTrigger value="profile" className="whitespace-nowrap text-xs sm:text-sm px-3 sm:flex-1">Mi Perfil</TabsTrigger>
+                {!isTrade && (<>
                 <TabsTrigger value="properties" className="whitespace-nowrap text-xs sm:text-sm px-3 sm:flex-1">Mis Propiedades</TabsTrigger>
                 <TabsTrigger value="rented" className="whitespace-nowrap text-xs sm:text-sm px-3 sm:flex-1">Alquiladas</TabsTrigger>
                 <TabsTrigger value="tenants" className="whitespace-nowrap text-xs sm:text-sm px-3 sm:flex-1">Inquilinos</TabsTrigger>
                 <TabsTrigger value="stats" className="whitespace-nowrap text-xs sm:text-sm px-3 sm:flex-1">Estadísticas</TabsTrigger>
+                </>)}
                 {user?.email?.toLowerCase().endsWith('@nazarihomes.com') && user?.email?.toLowerCase() !== 'multiservicios@nazarihomes.com' && (
                   <TabsTrigger value="documents" className="whitespace-nowrap text-xs sm:text-sm px-3 sm:flex-1">
                     <FileSignature className="w-4 h-4 mr-1" />
@@ -905,6 +912,8 @@ const Account = () => {
                   </Button>
                 </CardContent>
               </Card>
+
+              <ProfessionalCard />
 
               <DeleteAccountCard />
             </TabsContent>
