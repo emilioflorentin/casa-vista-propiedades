@@ -25,7 +25,7 @@ export type Database = {
           created_at: string
           execution_days: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           notes: string | null
           payment_terms: string | null
           status: string
@@ -34,6 +34,7 @@ export type Database = {
           user_id: string
           validity_days: number | null
         }
+        ComputedFields: never
         Insert: {
           budget_number: string
           client_address?: string | null
@@ -44,7 +45,7 @@ export type Database = {
           created_at?: string
           execution_days?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string | null
           payment_terms?: string | null
           status?: string
@@ -63,7 +64,7 @@ export type Database = {
           created_at?: string
           execution_days?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string | null
           payment_terms?: string | null
           status?: string
@@ -88,10 +89,11 @@ export type Database = {
           phone: string
           plan_id: string | null
           request_id: string | null
-          services: Json
+          services: NonNullable<Json>
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company_name: string
           contact_name?: string
@@ -105,7 +107,7 @@ export type Database = {
           phone?: string
           plan_id?: string | null
           request_id?: string | null
-          services?: Json
+          services?: NonNullable<Json>
           status?: string
           updated_at?: string
         }
@@ -122,7 +124,7 @@ export type Database = {
           phone?: string
           plan_id?: string | null
           request_id?: string | null
-          services?: Json
+          services?: NonNullable<Json>
           status?: string
           updated_at?: string
         }
@@ -148,6 +150,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -194,6 +197,7 @@ export type Database = {
           reviewed_by: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string
           company_id?: string | null
@@ -237,20 +241,21 @@ export type Database = {
           id: string
           incident_id: string | null
           internal_task_id: string | null
-          lines: Json
+          lines: NonNullable<Json>
           materials_cost: number | null
           notes: string | null
           receipts: string[] | null
           repair_cost: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           charge_amount?: number | null
           created_at?: string
           id?: string
           incident_id?: string | null
           internal_task_id?: string | null
-          lines?: Json
+          lines?: NonNullable<Json>
           materials_cost?: number | null
           notes?: string | null
           receipts?: string[] | null
@@ -263,7 +268,7 @@ export type Database = {
           id?: string
           incident_id?: string | null
           internal_task_id?: string | null
-          lines?: Json
+          lines?: NonNullable<Json>
           materials_cost?: number | null
           notes?: string | null
           receipts?: string[] | null
@@ -310,6 +315,7 @@ export type Database = {
           title: string
           total_cost: number | null
         }
+        ComputedFields: never
         Insert: {
           category?: string
           charge_amount?: number | null
@@ -321,7 +327,7 @@ export type Database = {
           internal_task_id?: string | null
           is_internal_task?: boolean
           materials_cost?: number | null
-          profit?: number | null
+          profit?: never
           property_location?: string | null
           property_title?: string | null
           receipts?: string[] | null
@@ -330,7 +336,7 @@ export type Database = {
           tenant_name?: string | null
           tenant_phone?: string | null
           title: string
-          total_cost?: number | null
+          total_cost?: never
         }
         Update: {
           category?: string
@@ -343,7 +349,7 @@ export type Database = {
           internal_task_id?: string | null
           is_internal_task?: boolean
           materials_cost?: number | null
-          profit?: number | null
+          profit?: never
           property_location?: string | null
           property_title?: string | null
           receipts?: string[] | null
@@ -352,7 +358,7 @@ export type Database = {
           tenant_name?: string | null
           tenant_phone?: string | null
           title?: string
-          total_cost?: number | null
+          total_cost?: never
         }
         Relationships: []
       }
@@ -369,6 +375,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -422,6 +429,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -456,6 +464,7 @@ export type Database = {
           owner_id: string | null
           visitor_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entity_id: string
@@ -490,6 +499,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -532,6 +542,7 @@ export type Database = {
           updated_at: string
           user_type: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           company_name?: string | null
@@ -588,6 +599,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           area: number
           bathrooms: number
@@ -653,6 +665,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           floor_plan_data?: Json | null
@@ -689,6 +702,7 @@ export type Database = {
           tenant_phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_date?: string | null
@@ -742,6 +756,7 @@ export type Database = {
           owner_id: string
           seeker_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           direction: string
@@ -830,6 +845,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           atmosphere?: string
@@ -948,6 +964,7 @@ export type Database = {
           owner_id: string
           seeker_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1002,6 +1019,7 @@ export type Database = {
           social_level: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           avatar_url?: string | null
@@ -1057,6 +1075,7 @@ export type Database = {
           property_id: string | null
           target_url: string
         }
+        ComputedFields: never
         Insert: {
           click_count?: number
           code: string
@@ -1088,6 +1107,7 @@ export type Database = {
           tenant_phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_code?: string
           created_at?: string
@@ -1129,6 +1149,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1148,7 +1169,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      cleanup_resolved_incidents: { Args: never; Returns: undefined }
+      cleanup_resolved_incidents: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       create_incident: {
         Args: {
           p_access_code: string
@@ -1159,8 +1183,14 @@ export type Database = {
         }
         Returns: string
       }
-      generate_budget_number: { Args: never; Returns: string }
-      generate_property_reference: { Args: never; Returns: string }
+      generate_budget_number: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      generate_property_reference: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_company_usage: {
         Args: { p_company_id: string }
         Returns: {
@@ -1349,7 +1379,10 @@ export type Database = {
         }
         Returns: string
       }
-      update_profile_email: { Args: never; Returns: undefined }
+      update_profile_email: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       validate_tenant_access: {
         Args: { p_access_code: string }
         Returns: {
