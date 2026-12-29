@@ -54,7 +54,7 @@ const RoomiePublish = () => {
   useEffect(() => {
     if (!authLoading && !user) {
       toast.info('Inicia sesión o crea tu cuenta de Roomie Finder para publicar');
-      navigate('/roomie-finder/registro?mode=register');
+      navigate('/roomie-finder/registro');
     }
   }, [authLoading, user, navigate]);
 

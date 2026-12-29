@@ -122,13 +122,14 @@ const RoomieRegister = () => {
 
             <p className="mt-5 text-center text-sm text-muted-foreground">
               ¿Aún no tienes cuenta?{' '}
-              <button
+              <Button
                 type="button"
+                variant="link"
                 onClick={() => setMode('register')}
-                className="font-bold text-roomie-green underline underline-offset-4 hover:text-roomie-ink"
+                className="h-auto p-0 whitespace-normal font-bold text-primary underline underline-offset-4"
               >
                 Crear cuenta de Roomie Finder
-              </button>
+              </Button>
             </p>
           </>
         ) : (
@@ -214,13 +215,14 @@ const RoomieRegister = () => {
 
             <p className="mt-5 text-center text-sm text-muted-foreground">
               ¿Ya tienes cuenta?{' '}
-              <button
+              <Button
                 type="button"
+                variant="link"
                 onClick={() => setMode('login')}
-                className="font-bold text-roomie-green underline underline-offset-4 hover:text-roomie-ink"
+                className="h-auto p-0 font-bold text-primary underline underline-offset-4"
               >
                 Entrar
-              </button>
+              </Button>
             </p>
           </>
         )}
